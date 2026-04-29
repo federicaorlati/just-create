@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Create.</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="screen active" id="s-intro">
+  <div class="paper-bg">
+    <div class="doodle d-tl" id="i-tl"></div><div class="doodle d-tr" id="i-tr"></div>
+    <div class="doodle d-bl" id="i-bl"></div><div class="doodle d-br" id="i-br"></div>
+    <div class="intro-center">
+      <div class="postit" style="max-width:380px;transform:rotate(-1deg)">
+        <div class="postit-title">Just Create.</div>
+        <div class="postit-sub">Creativity isn&#39;t a talent — it&#39;s a practice. Build one, one tiny project at a time.</div>
+        <button class="btn-dark" style="width:100%" onclick="go(&#39;s-step1&#39;)">Let&#39;s go →</button>
+        <div class="postit-tagline">No pressure. No rules. Just making.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="screen" id="s-step1">
+  <div class="paper-bg">
+    <div class="doodle d-tl" id="s1-tl"></div><div class="doodle d-tr" id="s1-tr"></div>
+    <div class="doodle d-bl" id="s1-bl"></div><div class="doodle d-br" id="s1-br"></div>
+    <div class="step-scene">
+      <div class="step-postit tilt-left">
+        <div class="nb-step">step 1 of 4</div>
+        <div class="nb-title">What do you want to make?</div>
+        <div class="nb-desc">Everything is pinned. Unpin anything you&#39;d never want to make.</div>
+        <div class="toolbar">
+          <button class="tbtn" id="med-pin-all" onclick="medAll()">pin all</button>
+          <button class="tbtn" id="med-unpin-all" onclick="medNone()">unpin all</button>
+          <span class="tfc" id="med-fc"></span>
+        </div>
+        <div class="tags-outer">
+          <div class="tags-wrap" id="med-tags" onscroll="onScroll(this,&#39;med-fade&#39;,&#39;med-hint&#39;)"></div>
+          <div class="tags-fade" id="med-fade"></div>
+          <div class="scroll-hint" id="med-hint">scroll for more ↓</div>
+        </div>
+        <div class="nb-warn" id="med-warn"></div>
+        <div class="nav-row">
+          <button class="btn-ghost" onclick="go(&#39;s-intro&#39;)">← back</button>
+          <button class="btn-dark" onclick="tryNext1()">next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="screen" id="s-step2">
+  <div class="paper-bg">
+    <div class="doodle d-tl" id="s2-tl"></div><div class="doodle d-tr" id="s2-tr"></div>
+    <div class="doodle d-bl" id="s2-bl"></div><div class="doodle d-br" id="s2-br"></div>
+    <div class="step-scene">
+      <div class="step-postit tilt-right">
+        <div class="nb-step">step 2 of 4</div>
+        <div class="nb-title">Any starting points you&#39;d hate?</div>
+        <div class="nb-desc">Everything is pinned. Unpin anything you&#39;d never draw from.</div>
+        <div class="toolbar">
+          <button class="tbtn" id="loc-pin-all" onclick="locAll()">pin all</button>
+          <button class="tbtn" id="loc-unpin-all" onclick="locNone()">unpin all</button>
+          <span class="tfc" id="loc-fc"></span>
+        </div>
+        <div class="tags-outer">
+          <div class="tags-wrap" id="loc-tags" onscroll="onScroll(this,&#39;loc-fade&#39;,&#39;loc-hint&#39;)"></div>
+          <div class="tags-fade" id="loc-fade"></div>
+          <div class="scroll-hint" id="loc-hint">scroll for more ↓</div>
+        </div>
+        <div class="nb-warn" id="loc-warn"></div>
+        <div class="nav-row">
+          <button class="btn-ghost" onclick="go(&#39;s-step1&#39;)">← back</button>
+          <button class="btn-dark" onclick="tryNext2()">next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="screen" id="s-step3">
+  <div class="paper-bg">
+    <div class="doodle d-tl" id="s3-tl"></div><div class="doodle d-tr" id="s3-tr"></div>
+    <div class="doodle d-bl" id="s3-bl"></div><div class="doodle d-br" id="s3-br"></div>
+    <div class="step-scene">
+      <div class="step-postit tilt-none">
+        <div class="nb-step">step 3 of 4</div>
+        <div class="nb-title">How long is your project?</div>
+        <div class="nb-desc">Pick a mode — we&#39;ll show you your post-it before you commit.</div>
+        <div class="mode-grid" id="mode-grid"></div>
+        <div id="preview-area"></div>
+        <div class="nav-row">
+          <button class="btn-ghost" onclick="go(&#39;s-step2&#39;)">← back</button>
+          <button class="btn-dark" id="pin-btn" onclick="go(&#39;s-step4&#39;)" disabled>next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="screen" id="s-step4">
+  <div class="paper-bg">
+    <div class="doodle d-tl" id="s4-tl"></div><div class="doodle d-tr" id="s4-tr"></div>
+    <div class="doodle d-bl" id="s4-bl"></div><div class="doodle d-br" id="s4-br"></div>
+    <div class="step-scene">
+      <div class="step-postit tilt-right2">
+        <div class="nb-step">step 4 of 4</div>
+        <div class="nb-title">Where will you share it?</div>
+        <div class="nb-desc">Pick one — this goes on your post-it as a commitment. Or skip if you&#39;d rather keep it private.</div>
+        <div class="share-grid" id="share-grid"></div>
+        <div class="nav-row">
+          <button class="btn-ghost" onclick="go(&#39;s-step3&#39;)">← back</button>
+          <button class="btn-dark" onclick="commitProject()">pin it! →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="screen" id="s-board">
+  <div class="paper-bg" id="board-wrap">
+    <div class="doodle d-tl" id="b-tl"></div><div class="doodle d-tr" id="b-tr"></div>
+    <div class="doodle d-bl" id="b-bl"></div><div class="doodle d-br" id="b-br"></div>
+    <div class="board-scene">
+      <div class="postit-hero" id="postit-hero">
+        <div class="hero-star">✦</div>
+        <div class="hero-sentence" id="postit-sentence"></div>
+        <div class="hero-count" id="postit-count"></div>
+        <div class="hero-share" id="postit-share"></div>
+      </div>
+      <div class="cb-section" id="cb-section">
+        <div class="cb-header">
+          <div class="cb-title" id="cb-title"></div>
+          <button class="cb-check-all" onclick="checkAll()">check all</button>
+        </div>
+        <div class="cb-grid" id="cb-grid"></div>
+      </div>
+      <button class="mark-btn" id="mark-btn" onclick="markOne()">I made something ✦</button>
+      <button class="new-btn" id="new-btn">leave and start a new project</button>
+    </div>
+    <div class="complete-overlay" id="complete-overlay">
+      <div class="complete-card">
+        <div class="complete-emoji">🎉</div>
+        <div class="complete-title">You did it!</div>
+        <div class="complete-sub" id="complete-sub"></div>
+        <button class="complete-btn" onclick="startNew()">start a new project →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
